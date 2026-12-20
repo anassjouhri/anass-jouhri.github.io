@@ -1,0 +1,250 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Data engineer portfolio</title>
+<meta name="claude:search" content="One-page portfolio for a freelance data engineer. Shows services, a detailed case study of a geo-targeted advertising pipeline built with Spark, dbt, Snowflake and AWS, an architecture diagram, results, and a contact section. Also known as a freelancer personal site or case study page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* layout: single editorial column, mono data details, one teal accent for Spark/Python, violet reserved for dbt */
+:root {
+  --bg: #F2F5F6; --surface: #FFFFFF; --fg: #10202A; --muted: #4E616D; --line: #D5DEE2;
+  --accent: #0A6E6A; --accent-ink: #FFFFFF;
+  --spark-bg: #E3F1EF; --spark-line: #0A6E6A; --dbt-bg: #ECE8F7; --dbt-line: #5B49A8;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D171D; --surface: #132029; --fg: #E6EEF1; --muted: #9AB0BB; --line: #25363F;
+    --accent: #4FC3BB; --accent-ink: #072725;
+    --spark-bg: #123533; --spark-line: #4FC3BB; --dbt-bg: #231F3D; --dbt-line: #A99BEB;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D171D; --surface: #132029; --fg: #E6EEF1; --muted: #9AB0BB; --line: #25363F;
+  --accent: #4FC3BB; --accent-ink: #072725;
+  --spark-bg: #123533; --spark-line: #4FC3BB; --dbt-bg: #231F3D; --dbt-line: #A99BEB;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.65 var(--body); padding-block: 0 4rem; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 6.5vw, 3.1rem); line-height: 1.1; }
+h2 { font-size: 1.5rem; line-height: 1.2; }
+h3 { font-size: 1.05rem; font-weight: 500; }
+p { margin: 0; }
+a { color: var(--accent); }
+.mono { font-family: var(--mono); }
+.label { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+header.top { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; justify-content: space-between; align-items: baseline; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+header.top strong { font: 600 1.05rem var(--display); }
+nav { display: flex; gap: 1.25rem; font-size: 0.92rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a:focus-visible { color: var(--fg); text-decoration: underline; }
+.hero { padding-block: 3.5rem 3rem; display: grid; gap: 1.25rem; }
+.hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 58ch; }
+.code { display: inline-flex; flex-wrap: wrap; gap: 0.5rem 0.9rem; align-items: center; font: 400 0.85rem/1.4 var(--mono); color: var(--muted); }
+.code b { font-weight: 500; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 0.15rem 0.5rem; }
+.cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.btn { display: inline-block; padding: 0.7rem 1.1rem; border-radius: 6px; font: 500 0.95rem var(--body); text-decoration: none; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:focus-visible, button:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+section { padding-block: 2.75rem; border-top: 1px solid var(--line); display: grid; gap: 1.25rem; }
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem 2rem; }
+.services div { display: grid; gap: 0.35rem; align-content: start; }
+.services p { color: var(--muted); font-size: 0.95rem; }
+.case-head { display: grid; gap: 0.75rem; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.9rem 1.5rem; padding-block: 1rem; border-block: 1px solid var(--line); }
+.meta div { display: grid; gap: 0.3rem; min-width: 0; }
+.meta span:last-child { font-size: 0.93rem; }
+.prose { display: grid; gap: 1.5rem; }
+.prose p { max-width: 65ch; }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem 1rem 1rem; display: grid; gap: 0.9rem; justify-items: center; }
+.diagram svg { width: 100%; max-width: 520px; height: auto; display: block; }
+.diagram svg text { font-family: var(--body); fill: var(--fg); }
+.diagram svg .sub { fill: var(--muted); font-size: 12px; }
+.diagram svg .ttl { font-family: var(--display); font-weight: 500; font-size: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 0.45rem; vertical-align: -1px; border: 1px solid; }
+.i-spark { background: var(--spark-bg); border-color: var(--spark-line); }
+.i-dbt { background: var(--dbt-bg); border-color: var(--dbt-line); }
+ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem; }
+ul.plain li { max-width: 65ch; }
+ul.plain li b { font-weight: 500; }
+.results { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.results div { display: grid; grid-template-columns: minmax(96px, 150px) 1fr; gap: 1rem; align-items: baseline; padding-block: 0.9rem; border-bottom: 1px solid var(--line); }
+.results .fig { font: 600 1.7rem/1.1 var(--display); color: var(--accent); font-variant-numeric: tabular-nums; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.chips span { font: 400 0.82rem var(--mono); padding: 0.3rem 0.6rem; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.next { border: 1px dashed var(--line); border-radius: 10px; padding: 1.25rem; color: var(--muted); display: grid; gap: 0.4rem; }
+.contact-box { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.contact-box code { font: 400 0.95rem var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 0.6rem 0.8rem; user-select: all; overflow-wrap: anywhere; }
+button.btn { cursor: pointer; }
+footer { padding-top: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
+@media (max-width: 480px) { .results div { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <strong>Your Name</strong>
+    <nav aria-label="Sections">
+      <a href="#services">Services</a>
+      <a href="#iris">Case study</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <span class="label">Freelance data engineer</span>
+    <h1>Data pipelines that hold up in production, at tens of millions of rows.</h1>
+    <p class="lead">I design and build batch data platforms on Spark, dbt, Snowflake and AWS, from ingestion and geospatial processing to the business rules analysts can read and change.</p>
+    <div class="code" aria-label="Example IRIS code">
+      <span>IRIS code</span><b>75101 0101</b><span>= commune 75101 + zone 0101</span>
+    </div>
+    <div class="cta">
+      <a class="btn" href="#iris">Read the case study</a>
+      <a class="btn ghost" href="#contact">Work with me</a>
+    </div>
+  </div>
+
+  <section id="services">
+    <h2>What I do</h2>
+    <div class="services">
+      <div><h3>Pipeline design and build</h3><p>Ingestion, transformation and orchestration with Spark (Scala), Python and Airflow.</p></div>
+      <div><h3>Warehouse modeling</h3><p>dbt models on Snowflake with readable SQL that business teams can maintain.</p></div>
+      <div><h3>Cloud infrastructure</h3><p>AWS (S3, Batch, EMR Serverless), Docker and Terraform, all defined as code.</p></div>
+      <div><h3>Data quality and monitoring</h3><p>Metrics and checks that show what was processed, what failed and why.</p></div>
+    </div>
+  </section>
+
+  <section id="iris">
+    <div class="case-head">
+      <span class="label">Case study</span>
+      <h2>IRIS: geo-targeted advertising at Canal+</h2>
+    </div>
+    <div class="meta">
+      <div><span class="label">Role</span><span>Architecture, development, infrastructure, data quality</span></div>
+      <div><span class="label">Team</span><span>Customer Knowledge, with Régie and Marketing</span></div>
+      <div><span class="label">Scale</span><span>20M+ subscriber records</span></div>
+    </div>
+
+    <div class="prose">
+      <div>
+        <h3>Context</h3>
+        <p>Canal+ wanted to show subscribers targeted ads instead of generic ones. The Régie and Marketing teams needed segments built from socio-economic criteria, and the Customer Knowledge team had to supply the data foundation.</p>
+      </div>
+      <div>
+        <h3>Challenge</h3>
+        <p>Subscriber data (addresses, contract types, consent flags) was inconsistent and could not be linked to socio-economic data, so fine-grained segmentation was not possible.</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 520 572" role="img" aria-labelledby="dt dd">
+        <title id="dt">IRIS pipeline architecture</title>
+        <desc id="dd">Subscriber data flows through five steps: cleaning and consent filtering, address normalization, geospatial join, INSEE enrichment and segmentation. The first four run on Spark and Python, the last on dbt and Snowflake. A platform layer of Airflow, Terraform, Docker and AWS sits underneath.</desc>
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="var(--muted)" stroke-width="1.5"/></marker></defs>
+        <rect x="60" y="10" width="400" height="44" rx="6" fill="var(--bg)" stroke="var(--line)"/>
+        <text class="ttl" x="260" y="32" text-anchor="middle" dominant-baseline="central">Subscriber data, 20M+ rows</text>
+        <line x1="260" y1="54" x2="260" y2="76" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)"/>
+        <rect x="60" y="78" width="400" height="56" rx="6" fill="var(--spark-bg)" stroke="var(--spark-line)"/>
+        <text class="ttl" x="260" y="97" text-anchor="middle" dominant-baseline="central">Clean and filter consent</text>
+        <text class="sub" x="260" y="118" text-anchor="middle" dominant-baseline="central">Spark (Scala) on EMR Serverless</text>
+        <line x1="260" y1="134" x2="260" y2="160" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)"/>
+        <rect x="60" y="162" width="400" height="56" rx="6" fill="var(--spark-bg)" stroke="var(--spark-line)"/>
+        <text class="ttl" x="260" y="181" text-anchor="middle" dominant-baseline="central">Normalize addresses</text>
+        <text class="sub" x="260" y="202" text-anchor="middle" dominant-baseline="central">Addok + BAN, 93% resolved</text>
+        <line x1="260" y1="218" x2="260" y2="244" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)"/>
+        <rect x="60" y="246" width="400" height="56" rx="6" fill="var(--spark-bg)" stroke="var(--spark-line)"/>
+        <text class="ttl" x="260" y="265" text-anchor="middle" dominant-baseline="central">Geospatial join</text>
+        <text class="sub" x="260" y="286" text-anchor="middle" dominant-baseline="central">IGN IRIS polygons, 98% matched</text>
+        <line x1="260" y1="302" x2="260" y2="328" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)"/>
+        <rect x="60" y="330" width="400" height="56" rx="6" fill="var(--spark-bg)" stroke="var(--spark-line)"/>
+        <text class="ttl" x="260" y="349" text-anchor="middle" dominant-baseline="central">INSEE enrichment</text>
+        <text class="sub" x="260" y="370" text-anchor="middle" dominant-baseline="central">Python crawlers, IRIS indicators</text>
+        <line x1="260" y1="386" x2="260" y2="412" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ar)"/>
+        <rect x="60" y="414" width="400" height="56" rx="6" fill="var(--dbt-bg)" stroke="var(--dbt-line)"/>
+        <text class="ttl" x="260" y="433" text-anchor="middle" dominant-baseline="central">Segmentation</text>
+        <text class="sub" x="260" y="454" text-anchor="middle" dominant-baseline="central">dbt on Snowflake, business rules</text>
+        <rect x="60" y="496" width="400" height="64" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="5 4"/>
+        <text class="ttl" x="260" y="518" text-anchor="middle" dominant-baseline="central">Platform layer</text>
+        <text class="sub" x="260" y="540" text-anchor="middle" dominant-baseline="central">Airflow, Terraform, Docker, AWS S3 and Batch</text>
+      </svg>
+      <div class="legend">
+        <span><i class="i-spark"></i>Spark and Python</span>
+        <span><i class="i-dbt"></i>dbt and Snowflake</span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <div>
+        <h3>Key decisions</h3>
+        <ul class="plain">
+          <li><b>Heavy work on Spark, rules in dbt.</b> Geocoding and joins run on Spark with EMR Serverless. Business rules live in dbt models on Snowflake, so analysts can read and change them.</li>
+          <li><b>IRIS level instead of commune level.</b> An IRIS zone covers about 2,000 inhabitants, which gives much finer targeting than a whole commune.</li>
+          <li><b>Flag instead of guess.</b> Addresses that could not be resolved are marked "address to be reviewed" and never filled with a guess.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Results</h3>
+        <div class="results">
+          <div><span class="fig">93%</span><span>of subscriber addresses cleaned and normalized</span></div>
+          <div><span class="fig">98%</span><span>of addresses geolocated into an IGN polygon</span></div>
+          <div><span class="fig">2h+ to &lt;1h</span><span>run time after optimization</span></div>
+          <div><span class="fig">Adopted</span><span>by the Régie and Marketing teams after validation, then used for field evaluation of ad campaigns</span></div>
+        </div>
+        <p style="margin-top:1rem;color:var(--muted);font-size:0.95rem">Data sharing with partners and extension to other markets were being explored.</p>
+      </div>
+      <div>
+        <h3>Stack</h3>
+        <div class="chips" style="margin-top:0.6rem">
+          <span>Scala</span><span>Spark</span><span>Python</span><span>SQL</span><span>dbt</span><span>Snowflake</span><span>Airflow</span><span>AWS S3</span><span>AWS Batch</span><span>EMR Serverless</span><span>Docker</span><span>Terraform</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more">
+    <h2>More projects</h2>
+    <div class="next">
+      <h3>Next case study in progress</h3>
+      <p>Streaming, cloud migration or data quality work will be added here.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Work with me</h2>
+    <p style="max-width:60ch;color:var(--muted)">Tell me about your data platform, the problem you want solved and your timeline. I reply within two working days.</p>
+    <div class="contact-box">
+      <code id="mail">you@example.com</code>
+      <button class="btn" id="copy" type="button">Copy email</button>
+    </div>
+  </section>
+
+  <footer>Your Name, freelance data engineer. Based in Europe, working remotely.</footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copy');
+  var mail = document.getElementById('mail');
+  btn.addEventListener('click', function () {
+    var text = mail.textContent;
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy email'; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(mail);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press copy';
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
