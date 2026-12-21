@@ -1,10 +1,6 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Anass Jouhri, data engineer</title>
-<meta name="claude:search" content="Bilingual (English and French) one-page portfolio of Anass Jouhri, a freelance data engineer, in a dark minimal style with a serif headline. Shows about, services, a detailed case study of a geo-targeted advertising pipeline built with Spark, dbt, Snowflake and AWS, an architecture diagram, data quality and monitoring details, results, and contact links.">
+<meta name="claude:search" content="Bilingual (English and French) one-page portfolio of Anass Jouhri, a freelance data engineer, in a dark minimal style with a serif headline. Shows about, services, two detailed case studies (a geo-targeted advertising pipeline and a natural-language text-to-SQL assistant), architecture diagrams, data quality and monitoring details, results, and contact links.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
 <style>
@@ -53,6 +49,17 @@ section { margin-top: 5rem; padding-top: 1.75rem; border-top: 1px solid var(--li
 .services b { display: block; font-weight: 500; margin-bottom: 0.2rem; }
 .services p { color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
 .case-head { display: grid; gap: 1rem; }
+.tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.tab { display: grid; gap: 0.25rem; align-content: start; text-align: left; font: inherit; color: var(--muted); background: none; border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.9rem 1.1rem; cursor: pointer; }
+.tab b { font: 400 clamp(1.2rem, 3.5vw, 1.5rem)/1.15 var(--serif); color: var(--fg); }
+.tab span { font-size: 0.85rem; line-height: 1.4; }
+.tab:hover { border-color: var(--muted); }
+.tab[aria-selected="true"] { border-color: var(--accent); background: var(--spark-bg); }
+.tab[aria-selected="true"] span { color: var(--fg); }
+.panel { display: grid; gap: 1.75rem; }
+.panel:focus { outline: none; }
+.next-case { justify-self: start; font: inherit; font-size: 0.95rem; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 0.2em; }
+.next-case:hover { text-decoration-color: var(--accent); }
 .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem 2rem; padding-block: 1.25rem; border-block: 1px solid var(--line); }
 .meta div { display: grid; gap: 0.35rem; min-width: 0; }
 .meta span:last-child { font-size: 0.93rem; }
@@ -86,7 +93,7 @@ ul.plain li b { color: var(--fg); font-weight: 500; }
 .btn.ghost:hover { border-color: var(--accent); color: var(--accent); background: none; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: 0.95rem; }
 footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
-@media (prefers-reduced-motion: no-preference) { a, .btn, #lang { transition: color 0.15s, border-color 0.15s, background 0.15s; } }
+@media (prefers-reduced-motion: no-preference) { a, .btn, #lang, .tab { transition: color 0.15s, border-color 0.15s, background 0.15s; } }
 </style>
 
 <div class="wrap">
@@ -96,7 +103,7 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
       <nav aria-label="Sections">
         <a href="#about" data-i18n="nav_about">About</a>
         <a href="#services" data-i18n="nav_services">Services</a>
-        <a href="#iris" data-i18n="nav_case">Case study</a>
+        <a href="#cases" data-i18n="nav_case">Case studies</a>
         <a href="#contact" data-i18n="nav_contact">Contact</a>
       </nav>
       <button id="lang" type="button" aria-label="Switch language">FR</button>
@@ -112,7 +119,7 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
     </div>
     <div class="cta">
       <a class="btn" href="#contact" data-i18n="cta_work">Work with me</a>
-      <a class="textlink" href="#iris" data-i18n="cta_case">Read the case study</a>
+      <a class="textlink" href="#cases" data-i18n="cta_case">Read the case studies</a>
     </div>
   </div>
 
@@ -130,12 +137,20 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
       <div><b data-i18n="s4_t">Cloud infrastructure</b><p data-i18n="s4_p">AWS (S3, Batch, EMR Serverless), Docker and Terraform, all defined as code.</p></div>
       <div><b data-i18n="s5_t">Data quality and monitoring</b><p data-i18n="s5_p">Checks, run metrics and alerts that show what was processed, what failed and why.</p></div>
       <div><b data-i18n="s6_t">Performance tuning</b><p data-i18n="s6_p">Shorter run times on large Spark workloads, such as 2h+ down to under 1h.</p></div>
+      <div><b data-i18n="s7_t">Data integration</b><p data-i18n="s7_p">Partner APIs, files (CSV, XLS, Parquet) and cloud sources unified in a warehouse such as Snowflake or Redshift.</p></div>
+      <div><b data-i18n="s8_t">Natural-language data assistants</b><p data-i18n="s8_p">Text-to-SQL and retrieval agents that answer business questions with text or charts.</p></div>
     </div>
   </section>
 
-  <section id="iris">
+  <section id="cases">
+    <h3 data-i18n="nav_case">Case studies</h3>
+    <div class="tabs" role="tablist" aria-label="Case studies">
+      <button class="tab" role="tab" id="tab-iris" aria-controls="iris" aria-selected="true" type="button"><b>IRIS</b><span data-i18n="tab1_s">Geo-targeted advertising, 20M+ subscribers</span></button>
+      <button class="tab" role="tab" id="tab-tti" aria-controls="tti" aria-selected="false" tabindex="-1" type="button"><b>Text to Insights</b><span data-i18n="tab2_s">Ask your data in plain language</span></button>
+    </div>
+
+  <div class="panel" id="iris" role="tabpanel" aria-labelledby="tab-iris" tabindex="0">
     <div class="case-head">
-      <h3 data-i18n="case_label">Case study</h3>
       <h2 data-i18n="case_h">IRIS: geo-targeted advertising for a leading media company</h2>
     </div>
     <div class="meta">
@@ -246,6 +261,95 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
         </div>
       </div>
     </div>
+    <button class="next-case" type="button" data-go="tti" data-i18n="next_tti">Next case study: Text to Insights →</button>
+  </div>
+
+  <div class="panel" id="tti" role="tabpanel" aria-labelledby="tab-tti" tabindex="0" hidden>
+    <div class="case-head">
+      <h2 data-i18n="t_h">Text to Insights: ask your data in plain language</h2>
+    </div>
+    <div class="meta">
+      <div><h3 data-i18n="m_role">Role</h3><span data-i18n="t_role_v">Data pipelines, warehouse integration, embeddings, web app</span></div>
+      <div><h3 data-i18n="m_users">Users</h3><span data-i18n="t_users_v">Marketing, analytics and other teams</span></div>
+      <div><h3 data-i18n="m_src">Sources</h3><span data-i18n="t_src_v">Partner APIs, S3 files, GCP</span></div>
+    </div>
+
+    <div class="prose">
+      <div>
+        <h3 data-i18n="ctx_h">Context</h3>
+        <p data-i18n="t_ctx_p">A major French publishing group wanted its marketing, analytics and other teams to question company data in plain language, without writing SQL.</p>
+      </div>
+      <div>
+        <h3 data-i18n="ch_h">Challenge</h3>
+        <p data-i18n="t_ch_p">The data lived in partner APIs, files on S3 (CSV, XLS, Parquet) and GCP, in different formats. It had to be unified in one warehouse before any question could get a reliable answer.</p>
+      </div>
+    </div>
+
+    <div class="diagram">
+      <svg viewBox="0 0 440 612" role="img" aria-labelledby="dt2 dd2">
+        <title id="dt2" data-i18n="t_title">Text to Insights architecture</title>
+        <desc id="dd2" data-i18n="t_desc">Partner APIs, S3 files and GCP data are transformed with Spark, Scala, Python and Dataiku and loaded into a Redshift warehouse. A user question in natural language is reformatted and understood. Explanatory questions are answered from chunked and embedded content as written text. Metric questions become SQL queries run on Redshift, and the results are shown in the best-fitting chart type.</desc>
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#8C8C92" stroke-width="1.5"/></marker></defs>
+        <rect x="20" y="10" width="400" height="56" rx="6" fill="#131B2C" stroke="#A9C4FF"/>
+        <text class="ttl" x="220" y="29" text-anchor="middle" dominant-baseline="central" data-i18n="e1">Sources</text>
+        <text class="sub" x="220" y="50" text-anchor="middle" dominant-baseline="central" data-i18n="e1s">Partner APIs, S3 (CSV, XLS, Parquet), GCP</text>
+        <line x1="220" y1="66" x2="220" y2="90" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="92" width="400" height="56" rx="6" fill="#131B2C" stroke="#A9C4FF"/>
+        <text class="ttl" x="220" y="111" text-anchor="middle" dominant-baseline="central" data-i18n="e2">Transform</text>
+        <text class="sub" x="220" y="132" text-anchor="middle" dominant-baseline="central" data-i18n="e2s">Spark, Scala, Python, Dataiku</text>
+        <line x1="220" y1="148" x2="220" y2="172" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="174" width="400" height="56" rx="6" fill="#131B2C" stroke="#A9C4FF"/>
+        <text class="ttl" x="220" y="193" text-anchor="middle" dominant-baseline="central" data-i18n="e3">Data warehouse</text>
+        <text class="sub" x="220" y="214" text-anchor="middle" dominant-baseline="central" data-i18n="e3s">Redshift</text>
+        <path d="M420 202 H432 V456 H422" fill="none" stroke="#8C8C92" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
+        <rect x="20" y="262" width="400" height="44" rx="6" fill="#0B0B0D" stroke="#3A3A41"/>
+        <text class="ttl" x="220" y="284" text-anchor="middle" dominant-baseline="central" data-i18n="e4">Question in natural language</text>
+        <line x1="220" y1="306" x2="220" y2="330" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="332" width="400" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="220" y="351" text-anchor="middle" dominant-baseline="central" data-i18n="e5">Reformat and understand</text>
+        <text class="sub" x="220" y="372" text-anchor="middle" dominant-baseline="central" data-i18n="e5s">Explanation or metric?</text>
+        <path d="M220 388 V408 H115 V426" fill="none" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <path d="M220 388 V408 H325 V426" fill="none" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="428" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="115" y="447" text-anchor="middle" dominant-baseline="central" data-i18n="e6a">Explanation</text>
+        <text class="sub" x="115" y="468" text-anchor="middle" dominant-baseline="central" data-i18n="e6as">Chunks and embeddings</text>
+        <rect x="230" y="428" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="325" y="447" text-anchor="middle" dominant-baseline="central" data-i18n="e6b">SQL query</text>
+        <text class="sub" x="325" y="468" text-anchor="middle" dominant-baseline="central" data-i18n="e6bs">Executed on Redshift</text>
+        <line x1="115" y1="484" x2="115" y2="514" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <line x1="325" y1="484" x2="325" y2="514" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="516" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="115" y="535" text-anchor="middle" dominant-baseline="central" data-i18n="e7a">Written answer</text>
+        <text class="sub" x="115" y="556" text-anchor="middle" dominant-baseline="central" data-i18n="e7as">Built from retrieved text</text>
+        <rect x="230" y="516" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="325" y="535" text-anchor="middle" dominant-baseline="central" data-i18n="e7b">Visualization</text>
+        <text class="sub" x="325" y="556" text-anchor="middle" dominant-baseline="central" data-i18n="e7bs">Best chart type chosen</text>
+      </svg>
+      <div class="legend">
+        <span><i class="i-spark"></i><span data-i18n="tl1">Data pipeline</span></span>
+        <span><i class="i-dbt"></i><span data-i18n="tl2">Question flow</span></span>
+      </div>
+    </div>
+
+    <div class="prose">
+      <div>
+        <h3 data-i18n="kd_h">Key decisions</h3>
+        <ul class="plain">
+          <li><b data-i18n="tk4_b">Questions are reformatted first.</b> <span data-i18n="tk4_t">The agent rewrites the question and works out what is being asked before it chooses a path.</span></li>
+          <li><b data-i18n="tk1_b">One agent, two paths.</b> <span data-i18n="tk1_t">The agent decides whether a question needs an explanation or a metric. Explanations are built from chunked, embedded content. Metrics, trends and comparisons become SQL queries.</span></li>
+          <li><b data-i18n="tk2_b">Numbers come from the warehouse.</b> <span data-i18n="tk2_t">SQL queries run on the Redshift data, so figures come from real query results and not from generated text.</span></li>
+          <li><b data-i18n="tk3_b">Chart type chosen automatically.</b> <span data-i18n="tk3_t">The agent looks at the shape of the results and picks the visualization that describes them best.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="stack_h">Stack</h3>
+        <div class="chips">
+          <span>Spark</span><span>Scala</span><span>Python</span><span>Dataiku</span><span>Redshift</span><span>AWS S3</span><span>GCP</span><span>APIs</span><span>Embeddings</span><span>Text-to-SQL</span>
+        </div>
+      </div>
+    </div>
+    <button class="next-case" type="button" data-go="iris" data-i18n="next_iris">← Previous case study: IRIS</button>
+  </div>
   </section>
 
   <section id="contact">
@@ -269,11 +373,11 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
 (function () {
   var FR = {
     doc_title: "Anass Jouhri, data engineer freelance",
-    nav_about: "À propos", nav_services: "Services", nav_case: "Étude de cas", nav_contact: "Contact",
+    nav_about: "À propos", nav_services: "Services", nav_case: "Études de cas", nav_contact: "Contact",
     hero_h1a: "Je conçois des plateformes de données qui transforment des données hétérogènes en",
     hero_h1b: "chiffres fiables pour les équipes.",
     hero_lead: "Data engineer freelance. Spark, dbt, Snowflake et AWS, de l'ingestion et du nettoyage jusqu'aux règles métier que les analystes peuvent lire et modifier, avec des contrôles qualité intégrés.",
-    cta_case: "Lire l'étude de cas", cta_work: "Travaillons ensemble",
+    cta_case: "Lire les études de cas", cta_work: "Travaillons ensemble",
     about_h: "À propos",
     about_p: "Je suis data engineer freelance. Je travaille à distance et sur site avec des équipes en Europe, pour concevoir, construire et exploiter des plateformes de données batch : Spark et Scala pour les traitements lourds, dbt et Snowflake pour la logique métier, AWS et Terraform pour l'infrastructure. Ce qui compte le plus pour moi : des pipelines qui mesurent eux-mêmes leur qualité.",
     svc_h: "Ce que je fais",
@@ -283,7 +387,34 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
     s4_t: "Infrastructure cloud", s4_p: "AWS (S3, Batch, EMR Serverless), Docker et Terraform, entièrement décrits en code.",
     s5_t: "Qualité et monitoring des données", s5_p: "Contrôles, métriques d'exécution et alertes qui montrent ce qui a été traité, ce qui a échoué et pourquoi.",
     s6_t: "Optimisation des performances", s6_p: "Des temps d'exécution réduits sur de gros traitements Spark, par exemple de plus de 2 h à moins d'1 h.",
-    case_label: "Étude de cas",
+    s7_t: "Intégration de données", s7_p: "API partenaires, fichiers (CSV, XLS, Parquet) et sources cloud unifiés dans un entrepôt comme Snowflake ou Redshift.",
+    s8_t: "Assistants de données en langage naturel", s8_p: "Agents text-to-SQL et de recherche qui répondent aux questions métier par du texte ou des graphiques.",
+    t_h: "Text to Insights : interroger ses données en langage naturel",
+    t_role_v: "Pipelines de données, intégration dans l'entrepôt, embeddings, application web",
+    m_users: "Utilisateurs", t_users_v: "Marketing, analytics et autres équipes",
+    m_src: "Sources", t_src_v: "API partenaires, fichiers S3, GCP",
+    t_ctx_p: "Un grand groupe d'édition français voulait que ses équipes marketing, analytics et autres puissent interroger les données de l'entreprise en langage naturel, sans écrire de SQL.",
+    t_ch_p: "Les données se trouvaient dans des API partenaires, des fichiers sur S3 (CSV, XLS, Parquet) et sur GCP, dans des formats différents. Il fallait les unifier dans un seul entrepôt avant de pouvoir répondre de façon fiable à une question.",
+    t_title: "Architecture de Text to Insights",
+    t_desc: "Les API partenaires, les fichiers S3 et les données GCP sont transformés avec Spark, Scala, Python et Dataiku, puis chargés dans un entrepôt Redshift. Une question en langage naturel est reformulée et comprise. Les questions explicatives reçoivent une réponse rédigée à partir de contenus découpés en chunks et vectorisés. Les questions de métriques deviennent des requêtes SQL exécutées sur Redshift, et les résultats sont affichés dans le type de graphique le plus adapté.",
+    e1: "Sources", e1s: "API partenaires, S3 (CSV, XLS, Parquet), GCP",
+    e2: "Transformation", e2s: "Spark, Scala, Python, Dataiku",
+    e3: "Entrepôt de données", e3s: "Redshift",
+    e4: "Question en langage naturel",
+    e5: "Reformuler et comprendre", e5s: "Explication ou métrique ?",
+    e6a: "Explication", e6as: "Chunks et embeddings",
+    e6b: "Requête SQL", e6bs: "Exécutée sur Redshift",
+    e7a: "Réponse rédigée", e7as: "D'après les textes trouvés",
+    e7b: "Visualisation", e7bs: "Type de graphique choisi",
+    tl1: "Pipeline de données", tl2: "Flux de la question",
+    tk4_b: "La question est d'abord reformulée.", tk4_t: "L'agent réécrit la question et détermine ce qui est demandé avant de choisir un chemin.",
+    tk1_b: "Un agent, deux chemins.", tk1_t: "L'agent décide si une question appelle une explication ou une métrique. Les explications s'appuient sur du contenu découpé en chunks et vectorisé. Les métriques, tendances et comparaisons deviennent des requêtes SQL.",
+    tk2_b: "Les chiffres viennent de l'entrepôt.", tk2_t: "Les requêtes SQL s'exécutent sur les données Redshift : les chiffres viennent de vrais résultats de requêtes et non de texte généré.",
+    tk3_b: "Type de graphique choisi automatiquement.", tk3_t: "L'agent analyse la forme des résultats et choisit la visualisation qui les décrit le mieux.",
+    tab1_s: "Publicité géociblée, plus de 20 M d'abonnés",
+    tab2_s: "Interroger ses données en langage naturel",
+    next_tti: "Étude de cas suivante : Text to Insights →",
+    next_iris: "← Étude de cas précédente : IRIS",
     case_h: "IRIS : publicité géociblée pour un grand groupe média",
     m_role: "Rôle", m_role_v: "Architecture, développement, infrastructure, qualité des données",
     m_team: "Équipe", m_team_v: "Customer Knowledge, avec la Régie et le Marketing",
@@ -353,6 +484,48 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
   apply(start);
   btn.addEventListener('click', function () { apply(lang === 'fr' ? 'en' : 'fr'); });
 
+  // Case study tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  var casesSection = document.getElementById('cases');
+  function select(id, opts) {
+    opts = opts || {};
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('aria-controls') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+      if (on && opts.focus) t.focus();
+    });
+    if (opts.updateHash) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
+    if (opts.scroll) casesSection.scrollIntoView({ block: 'start' });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t.getAttribute('aria-controls'), { updateHash: true }); });
+    t.addEventListener('keydown', function (e) {
+      var j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') j = 0;
+      else if (e.key === 'End') j = tabs.length - 1;
+      if (j === null) return;
+      e.preventDefault();
+      select(tabs[j].getAttribute('aria-controls'), { focus: true, updateHash: true });
+    });
+  });
+  document.querySelectorAll('[data-go]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-go');
+      select(id, { updateHash: true, scroll: true });
+      document.getElementById('tab-' + id).focus({ preventScroll: true });
+    });
+  });
+  function fromHash() {
+    var h = location.hash.slice(1);
+    if (h === 'iris' || h === 'tti') select(h, { scroll: true });
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+
   var mail = document.getElementById('mail');
   copyBtn.addEventListener('click', function () {
     var text = mail.textContent;
@@ -371,4 +544,4 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
 })();
 </script>
 
-</html>
+</body></html>
