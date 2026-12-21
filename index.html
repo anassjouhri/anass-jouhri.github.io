@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Anass Jouhri, data engineer</title>
-<meta name="claude:search" content="Bilingual (English and French) one-page portfolio of Anass Jouhri, a freelance data engineer, in a dark minimal style with a serif headline. Shows about, services, two detailed case studies (a geo-targeted advertising pipeline and a natural-language text-to-SQL assistant), architecture diagrams, data quality and monitoring details, results, and contact links.">
+<meta name="claude:search" content="Bilingual (English and French) one-page portfolio of Anass Jouhri, a freelance data engineer, in a dark minimal style with a serif headline. Shows about, services, two detailed case studies in tabs (a geo-targeted advertising pipeline and a natural-language text-to-SQL assistant with a semantic layer of KPI definitions), architecture diagrams, data quality and monitoring details, results, and contact links.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap">
 <style>
@@ -49,7 +49,12 @@ section { margin-top: 5rem; padding-top: 1.75rem; border-top: 1px solid var(--li
 .services b { display: block; font-weight: 500; margin-bottom: 0.2rem; }
 .services p { color: var(--muted); font-size: 0.93rem; line-height: 1.55; }
 .case-head { display: grid; gap: 1rem; }
+.tabs-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 0.75rem; }
 .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.soon { display: grid; gap: 0.25rem; align-content: start; border: 1px dashed var(--line-strong); border-radius: 8px; padding: 0.9rem 1.1rem; color: var(--muted); }
+.soon b { font: italic 400 clamp(1.2rem, 3.5vw, 1.5rem)/1.15 var(--serif); color: var(--muted); }
+.soon span { font-size: 0.85rem; line-height: 1.4; }
+@media (max-width: 640px) { .tabs-row { grid-template-columns: minmax(0, 1fr); } }
 .tab { display: grid; gap: 0.25rem; align-content: start; text-align: left; font: inherit; color: var(--muted); background: none; border: 1px solid var(--line-strong); border-radius: 8px; padding: 0.9rem 1.1rem; cursor: pointer; }
 .tab b { font: 400 clamp(1.2rem, 3.5vw, 1.5rem)/1.15 var(--serif); color: var(--fg); }
 .tab span { font-size: 0.85rem; line-height: 1.4; }
@@ -83,7 +88,8 @@ ul.plain li b { color: var(--fg); font-weight: 500; }
 .results { display: flex; flex-wrap: wrap; gap: 1.75rem 3rem; margin-top: 0.4rem; }
 .results > div { min-width: 0; }
 .results .fig { display: block; font: 400 clamp(2.6rem, 8vw, 4.2rem)/1 var(--serif); color: var(--accent); font-variant-numeric: tabular-nums; }
-.results .cap { display: block; margin-top: 0.4rem; font-size: 0.82rem; line-height: 1.35; color: var(--muted); max-width: 20ch; }
+.results .cap { display: block; margin-top: 0.4rem; font-size: 0.82rem; line-height: 1.35; color: var(--muted); max-width: 26ch; }
+.results + ul.plain { margin-top: 1.25rem; }
 .note { font-size: 0.92rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chips span { font: 400 0.8rem var(--mono); padding: 0.3rem 0.7rem; border: 1px solid var(--line-strong); border-radius: 999px; color: var(--muted); }
@@ -138,15 +144,18 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
       <div><b data-i18n="s5_t">Data quality and monitoring</b><p data-i18n="s5_p">Checks, run metrics and alerts that show what was processed, what failed and why.</p></div>
       <div><b data-i18n="s6_t">Performance tuning</b><p data-i18n="s6_p">Shorter run times on large Spark workloads, such as 2h+ down to under 1h.</p></div>
       <div><b data-i18n="s7_t">Data integration</b><p data-i18n="s7_p">Partner APIs, files (CSV, XLS, Parquet) and cloud sources unified in a warehouse such as Snowflake or Redshift.</p></div>
-      <div><b data-i18n="s8_t">Natural-language data assistants</b><p data-i18n="s8_p">Text-to-SQL and retrieval agents that answer business questions with text or charts.</p></div>
+      <div><b data-i18n="s8_t">Natural-language data assistants</b><p data-i18n="s8_p">Text-to-SQL and retrieval agents on top of a semantic layer of shared KPI definitions, answering business questions with text or charts.</p></div>
     </div>
   </section>
 
   <section id="cases">
     <h3 data-i18n="nav_case">Case studies</h3>
+    <div class="tabs-row">
     <div class="tabs" role="tablist" aria-label="Case studies">
       <button class="tab" role="tab" id="tab-iris" aria-controls="iris" aria-selected="true" type="button"><b>IRIS</b><span data-i18n="tab1_s">Geo-targeted advertising, 20M+ subscribers</span></button>
       <button class="tab" role="tab" id="tab-tti" aria-controls="tti" aria-selected="false" tabindex="-1" type="button"><b>Text to Insights</b><span data-i18n="tab2_s">Ask your data in plain language</span></button>
+    </div>
+    <div class="soon"><b data-i18n="soon_t">More to come</b><span data-i18n="soon_s">New case studies will be added soon.</span></div>
     </div>
 
   <div class="panel" id="iris" role="tabpanel" aria-labelledby="tab-iris" tabindex="0">
@@ -269,7 +278,7 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
       <h2 data-i18n="t_h">Text to Insights: ask your data in plain language</h2>
     </div>
     <div class="meta">
-      <div><h3 data-i18n="m_role">Role</h3><span data-i18n="t_role_v">Data pipelines, warehouse integration, embeddings, web app</span></div>
+      <div><h3 data-i18n="m_role">Role</h3><span data-i18n="t_role_v">Data pipelines, warehouse integration, semantic layer, embeddings, web app</span></div>
       <div><h3 data-i18n="m_users">Users</h3><span data-i18n="t_users_v">Marketing, analytics and other teams</span></div>
       <div><h3 data-i18n="m_src">Sources</h3><span data-i18n="t_src_v">Partner APIs, S3 files, GCP</span></div>
     </div>
@@ -277,18 +286,18 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
     <div class="prose">
       <div>
         <h3 data-i18n="ctx_h">Context</h3>
-        <p data-i18n="t_ctx_p">A major French publishing group wanted its marketing, analytics and other teams to question company data in plain language, without writing SQL.</p>
+        <p data-i18n="t_ctx_p">A major French publishing group wanted its marketing, analytics and other teams to question company data in plain language, without writing SQL. Until then, every new analysis meant a Tableau dashboard built by specialists over several weeks.</p>
       </div>
       <div>
         <h3 data-i18n="ch_h">Challenge</h3>
-        <p data-i18n="t_ch_p">The data lived in partner APIs, files on S3 (CSV, XLS, Parquet) and GCP, in different formats. It had to be unified in one warehouse before any question could get a reliable answer.</p>
+        <p data-i18n="t_ch_p">The data lived in partner APIs, files on S3 (CSV, XLS, Parquet) and GCP, in different formats. It had to be unified in one warehouse before any question could get a reliable answer, and the answers had to match the existing Tableau dashboards, with the same KPI definitions and business rules.</p>
       </div>
     </div>
 
     <div class="diagram">
-      <svg viewBox="0 0 440 612" role="img" aria-labelledby="dt2 dd2">
+      <svg viewBox="0 0 440 694" role="img" aria-labelledby="dt2 dd2">
         <title id="dt2" data-i18n="t_title">Text to Insights architecture</title>
-        <desc id="dd2" data-i18n="t_desc">Partner APIs, S3 files and GCP data are transformed with Spark, Scala, Python and Dataiku and loaded into a Redshift warehouse. A user question in natural language is reformatted and understood. Explanatory questions are answered from chunked and embedded content as written text. Metric questions become SQL queries run on Redshift, and the results are shown in the best-fitting chart type.</desc>
+        <desc id="dd2" data-i18n="t_desc">Partner APIs, S3 files and GCP data are transformed with Spark, Scala, Python and Dataiku and loaded into a Redshift warehouse. A semantic layer in Dataiku defines the main KPIs. A user question in natural language is reformatted and understood. Explanatory questions are answered from chunked and embedded content as written text. Metric questions become SQL queries that use those KPI definitions and run on Redshift, and the results are shown in the best-fitting chart type.</desc>
         <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#8C8C92" stroke-width="1.5"/></marker></defs>
         <rect x="20" y="10" width="400" height="56" rx="6" fill="#131B2C" stroke="#A9C4FF"/>
         <text class="ttl" x="220" y="29" text-anchor="middle" dominant-baseline="central" data-i18n="e1">Sources</text>
@@ -301,29 +310,33 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
         <rect x="20" y="174" width="400" height="56" rx="6" fill="#131B2C" stroke="#A9C4FF"/>
         <text class="ttl" x="220" y="193" text-anchor="middle" dominant-baseline="central" data-i18n="e3">Data warehouse</text>
         <text class="sub" x="220" y="214" text-anchor="middle" dominant-baseline="central" data-i18n="e3s">Redshift</text>
-        <path d="M420 202 H432 V456 H422" fill="none" stroke="#8C8C92" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
-        <rect x="20" y="262" width="400" height="44" rx="6" fill="#0B0B0D" stroke="#3A3A41"/>
-        <text class="ttl" x="220" y="284" text-anchor="middle" dominant-baseline="central" data-i18n="e4">Question in natural language</text>
-        <line x1="220" y1="306" x2="220" y2="330" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
-        <rect x="20" y="332" width="400" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
-        <text class="ttl" x="220" y="351" text-anchor="middle" dominant-baseline="central" data-i18n="e5">Reformat and understand</text>
-        <text class="sub" x="220" y="372" text-anchor="middle" dominant-baseline="central" data-i18n="e5s">Explanation or metric?</text>
-        <path d="M220 388 V408 H115 V426" fill="none" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
-        <path d="M220 388 V408 H325 V426" fill="none" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
-        <rect x="20" y="428" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
-        <text class="ttl" x="115" y="447" text-anchor="middle" dominant-baseline="central" data-i18n="e6a">Explanation</text>
-        <text class="sub" x="115" y="468" text-anchor="middle" dominant-baseline="central" data-i18n="e6as">Chunks and embeddings</text>
-        <rect x="230" y="428" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
-        <text class="ttl" x="325" y="447" text-anchor="middle" dominant-baseline="central" data-i18n="e6b">SQL query</text>
-        <text class="sub" x="325" y="468" text-anchor="middle" dominant-baseline="central" data-i18n="e6bs">Executed on Redshift</text>
-        <line x1="115" y1="484" x2="115" y2="514" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
-        <line x1="325" y1="484" x2="325" y2="514" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
-        <rect x="20" y="516" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
-        <text class="ttl" x="115" y="535" text-anchor="middle" dominant-baseline="central" data-i18n="e7a">Written answer</text>
-        <text class="sub" x="115" y="556" text-anchor="middle" dominant-baseline="central" data-i18n="e7as">Built from retrieved text</text>
-        <rect x="230" y="516" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
-        <text class="ttl" x="325" y="535" text-anchor="middle" dominant-baseline="central" data-i18n="e7b">Visualization</text>
-        <text class="sub" x="325" y="556" text-anchor="middle" dominant-baseline="central" data-i18n="e7bs">Best chart type chosen</text>
+        <line x1="220" y1="230" x2="220" y2="254" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="256" width="400" height="56" rx="6" fill="#131B2C" stroke="#A9C4FF"/>
+        <text class="ttl" x="220" y="275" text-anchor="middle" dominant-baseline="central" data-i18n="e3b">Semantic layer</text>
+        <text class="sub" x="220" y="296" text-anchor="middle" dominant-baseline="central" data-i18n="e3bs">Main KPI definitions, Dataiku semantic model</text>
+        <path d="M420 284 H432 V538 H422" fill="none" stroke="#8C8C92" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar2)"/>
+        <rect x="20" y="344" width="400" height="44" rx="6" fill="#0B0B0D" stroke="#3A3A41"/>
+        <text class="ttl" x="220" y="366" text-anchor="middle" dominant-baseline="central" data-i18n="e4">Question in natural language</text>
+        <line x1="220" y1="388" x2="220" y2="412" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="414" width="400" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="220" y="433" text-anchor="middle" dominant-baseline="central" data-i18n="e5">Reformat and understand</text>
+        <text class="sub" x="220" y="454" text-anchor="middle" dominant-baseline="central" data-i18n="e5s">Explanation or metric?</text>
+        <path d="M220 470 V490 H115 V508" fill="none" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <path d="M220 470 V490 H325 V508" fill="none" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="510" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="115" y="529" text-anchor="middle" dominant-baseline="central" data-i18n="e6a">Explanation</text>
+        <text class="sub" x="115" y="550" text-anchor="middle" dominant-baseline="central" data-i18n="e6as">Chunks and embeddings</text>
+        <rect x="230" y="510" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="325" y="529" text-anchor="middle" dominant-baseline="central" data-i18n="e6b">SQL query</text>
+        <text class="sub" x="325" y="550" text-anchor="middle" dominant-baseline="central" data-i18n="e6bs">KPI definitions, Redshift</text>
+        <line x1="115" y1="566" x2="115" y2="596" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <line x1="325" y1="566" x2="325" y2="596" stroke="#8C8C92" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <rect x="20" y="598" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="115" y="617" text-anchor="middle" dominant-baseline="central" data-i18n="e7a">Written answer</text>
+        <text class="sub" x="115" y="638" text-anchor="middle" dominant-baseline="central" data-i18n="e7as">Built from retrieved text</text>
+        <rect x="230" y="598" width="190" height="56" rx="6" fill="#271F16" stroke="#E3C08D"/>
+        <text class="ttl" x="325" y="617" text-anchor="middle" dominant-baseline="central" data-i18n="e7b">Visualization</text>
+        <text class="sub" x="325" y="638" text-anchor="middle" dominant-baseline="central" data-i18n="e7bs">Best chart type chosen</text>
       </svg>
       <div class="legend">
         <span><i class="i-spark"></i><span data-i18n="tl1">Data pipeline</span></span>
@@ -337,14 +350,28 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
         <ul class="plain">
           <li><b data-i18n="tk4_b">Questions are reformatted first.</b> <span data-i18n="tk4_t">The agent rewrites the question and works out what is being asked before it chooses a path.</span></li>
           <li><b data-i18n="tk1_b">One agent, two paths.</b> <span data-i18n="tk1_t">The agent decides whether a question needs an explanation or a metric. Explanations are built from chunked, embedded content. Metrics, trends and comparisons become SQL queries.</span></li>
+          <li><b data-i18n="tk5_b">KPIs defined once, in a semantic layer.</b> <span data-i18n="tk5_t">I defined the main and most used KPI calculations in Dataiku's semantic model. The agent's SQL relies on these definitions, so its charts give the same results as Tableau, with the same rules applied.</span></li>
           <li><b data-i18n="tk2_b">Numbers come from the warehouse.</b> <span data-i18n="tk2_t">SQL queries run on the Redshift data, so figures come from real query results and not from generated text.</span></li>
           <li><b data-i18n="tk3_b">Chart type chosen automatically.</b> <span data-i18n="tk3_t">The agent looks at the shape of the results and picks the visualization that describes them best.</span></li>
         </ul>
       </div>
       <div>
+        <h3 data-i18n="res_h">Results</h3>
+        <div class="results">
+          <div><span class="fig" data-i18n="tr1_f">Weeks → hours</span><span class="cap" data-i18n="tr1">to build an average dashboard, down from several weeks in Tableau</span></div>
+          <div><span class="fig" data-i18n="tr2_f">€20k → &lt;€500</span><span class="cap" data-i18n="tr2">cost of one complex dashboard, including users' questions, refinements and time</span></div>
+          <div><span class="fig" data-i18n="tr3_f">Same numbers</span><span class="cap" data-i18n="tr3">as Tableau, with the same KPI definitions and rules</span></div>
+        </div>
+        <ul class="plain">
+          <li><b data-i18n="tr4_b">Self-service dashboards.</b> <span data-i18n="tr4_t">Users build their own visualizations and dashboards, with the same results as in Tableau.</span></li>
+          <li><b data-i18n="tr5_b">Exploration without a new project.</b> <span data-i18n="tr5_t">Exploratory analysis no longer needs a new Tableau project.</span></li>
+          <li><b data-i18n="tr6_b">Ask follow-up questions about a chart.</b> <span data-i18n="tr6_t">Any user can question a visualization to get more detail or correct it, without knowing the data sources or the SQL behind it.</span></li>
+        </ul>
+      </div>
+      <div>
         <h3 data-i18n="stack_h">Stack</h3>
         <div class="chips">
-          <span>Spark</span><span>Scala</span><span>Python</span><span>Dataiku</span><span>Redshift</span><span>AWS S3</span><span>GCP</span><span>APIs</span><span>Embeddings</span><span>Text-to-SQL</span>
+          <span>Spark</span><span>Scala</span><span>Python</span><span>Dataiku</span><span>Semantic layer</span><span>Redshift</span><span>AWS S3</span><span>GCP</span><span>APIs</span><span>Embeddings</span><span>Text-to-SQL</span>
         </div>
       </div>
     </div>
@@ -388,33 +415,42 @@ footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line
     s5_t: "Qualité et monitoring des données", s5_p: "Contrôles, métriques d'exécution et alertes qui montrent ce qui a été traité, ce qui a échoué et pourquoi.",
     s6_t: "Optimisation des performances", s6_p: "Des temps d'exécution réduits sur de gros traitements Spark, par exemple de plus de 2 h à moins d'1 h.",
     s7_t: "Intégration de données", s7_p: "API partenaires, fichiers (CSV, XLS, Parquet) et sources cloud unifiés dans un entrepôt comme Snowflake ou Redshift.",
-    s8_t: "Assistants de données en langage naturel", s8_p: "Agents text-to-SQL et de recherche qui répondent aux questions métier par du texte ou des graphiques.",
+    s8_t: "Assistants de données en langage naturel", s8_p: "Agents text-to-SQL et de recherche, adossés à une couche sémantique de KPI partagés, qui répondent aux questions métier par du texte ou des graphiques.",
     t_h: "Text to Insights : interroger ses données en langage naturel",
-    t_role_v: "Pipelines de données, intégration dans l'entrepôt, embeddings, application web",
+    t_role_v: "Pipelines de données, intégration dans l'entrepôt, couche sémantique, embeddings, application web",
     m_users: "Utilisateurs", t_users_v: "Marketing, analytics et autres équipes",
     m_src: "Sources", t_src_v: "API partenaires, fichiers S3, GCP",
-    t_ctx_p: "Un grand groupe d'édition français voulait que ses équipes marketing, analytics et autres puissent interroger les données de l'entreprise en langage naturel, sans écrire de SQL.",
-    t_ch_p: "Les données se trouvaient dans des API partenaires, des fichiers sur S3 (CSV, XLS, Parquet) et sur GCP, dans des formats différents. Il fallait les unifier dans un seul entrepôt avant de pouvoir répondre de façon fiable à une question.",
+    t_ctx_p: "Un grand groupe d'édition français voulait que ses équipes marketing, analytics et autres puissent interroger les données de l'entreprise en langage naturel, sans écrire de SQL. Jusque-là, chaque nouvelle analyse passait par un dashboard Tableau construit par des spécialistes en plusieurs semaines.",
+    t_ch_p: "Les données se trouvaient dans des API partenaires, des fichiers sur S3 (CSV, XLS, Parquet) et sur GCP, dans des formats différents. Il fallait les unifier dans un seul entrepôt avant de pouvoir répondre de façon fiable à une question, et les réponses devaient correspondre aux dashboards Tableau existants, avec les mêmes définitions de KPI et les mêmes règles métier.",
     t_title: "Architecture de Text to Insights",
-    t_desc: "Les API partenaires, les fichiers S3 et les données GCP sont transformés avec Spark, Scala, Python et Dataiku, puis chargés dans un entrepôt Redshift. Une question en langage naturel est reformulée et comprise. Les questions explicatives reçoivent une réponse rédigée à partir de contenus découpés en chunks et vectorisés. Les questions de métriques deviennent des requêtes SQL exécutées sur Redshift, et les résultats sont affichés dans le type de graphique le plus adapté.",
+    t_desc: "Les API partenaires, les fichiers S3 et les données GCP sont transformés avec Spark, Scala, Python et Dataiku, puis chargés dans un entrepôt Redshift. Une couche sémantique dans Dataiku définit les principaux KPI. Une question en langage naturel est reformulée et comprise. Les questions explicatives reçoivent une réponse rédigée à partir de contenus découpés en chunks et vectorisés. Les questions de métriques deviennent des requêtes SQL qui reprennent ces définitions de KPI et s'exécutent sur Redshift, et les résultats sont affichés dans le type de graphique le plus adapté.",
     e1: "Sources", e1s: "API partenaires, S3 (CSV, XLS, Parquet), GCP",
     e2: "Transformation", e2s: "Spark, Scala, Python, Dataiku",
     e3: "Entrepôt de données", e3s: "Redshift",
+    e3b: "Couche sémantique", e3bs: "Principaux KPI, modèle sémantique Dataiku",
     e4: "Question en langage naturel",
     e5: "Reformuler et comprendre", e5s: "Explication ou métrique ?",
     e6a: "Explication", e6as: "Chunks et embeddings",
-    e6b: "Requête SQL", e6bs: "Exécutée sur Redshift",
+    e6b: "Requête SQL", e6bs: "Définitions KPI, Redshift",
     e7a: "Réponse rédigée", e7as: "D'après les textes trouvés",
     e7b: "Visualisation", e7bs: "Type de graphique choisi",
     tl1: "Pipeline de données", tl2: "Flux de la question",
     tk4_b: "La question est d'abord reformulée.", tk4_t: "L'agent réécrit la question et détermine ce qui est demandé avant de choisir un chemin.",
     tk1_b: "Un agent, deux chemins.", tk1_t: "L'agent décide si une question appelle une explication ou une métrique. Les explications s'appuient sur du contenu découpé en chunks et vectorisé. Les métriques, tendances et comparaisons deviennent des requêtes SQL.",
+    tk5_b: "Des KPI définis une seule fois, dans une couche sémantique.", tk5_t: "J'ai défini les calculs des KPI principaux et les plus utilisés dans le modèle sémantique de Dataiku. Le SQL de l'agent s'appuie sur ces définitions : ses graphiques donnent les mêmes résultats que Tableau, avec les mêmes règles appliquées.",
     tk2_b: "Les chiffres viennent de l'entrepôt.", tk2_t: "Les requêtes SQL s'exécutent sur les données Redshift : les chiffres viennent de vrais résultats de requêtes et non de texte généré.",
     tk3_b: "Type de graphique choisi automatiquement.", tk3_t: "L'agent analyse la forme des résultats et choisit la visualisation qui les décrit le mieux.",
+    soon_t: "À venir", soon_s: "De nouvelles études de cas seront bientôt ajoutées.",
     tab1_s: "Publicité géociblée, plus de 20 M d'abonnés",
     tab2_s: "Interroger ses données en langage naturel",
     next_tti: "Étude de cas suivante : Text to Insights →",
     next_iris: "← Étude de cas précédente : IRIS",
+    tr1_f: "Semaines → heures", tr1: "pour créer un dashboard moyen, contre plusieurs semaines sur Tableau",
+    tr2_f: "20 k€ → <500 €", tr2: "pour un dashboard complexe, questions des utilisateurs, précisions et temps compris",
+    tr3_f: "Mêmes chiffres", tr3: "que Tableau, avec les mêmes définitions de KPI et les mêmes règles",
+    tr4_b: "Des dashboards en libre-service.", tr4_t: "Les utilisateurs créent eux-mêmes leurs visualisations et dashboards, avec les mêmes résultats que sur Tableau.",
+    tr5_b: "Explorer sans nouveau projet.", tr5_t: "L'analyse exploratoire ne demande plus de créer un nouveau projet Tableau.",
+    tr6_b: "Questionner un graphique.", tr6_t: "Tout utilisateur peut interroger une visualisation pour obtenir plus de précisions ou la corriger, sans connaître les sources de données ni le SQL exécuté.",
     case_h: "IRIS : publicité géociblée pour un grand groupe média",
     m_role: "Rôle", m_role_v: "Architecture, développement, infrastructure, qualité des données",
     m_team: "Équipe", m_team_v: "Customer Knowledge, avec la Régie et le Marketing",
